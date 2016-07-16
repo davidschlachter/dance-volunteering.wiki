@@ -18,7 +18,7 @@ Create a subdomain for the volunteering site (e.g. `volunteer.swingottawa.ca`), 
 Email
 -----
 
-Currently the tools sends email from my personal address. It’ll need to be configured to use the OSDS volunteering email address. If we use 2-Factor Authentication for the OSDS Gmail account, we need an app password specifically for the volunteering tool.
+Currently the tool sends email from my personal address. It’ll need to be configured to use the OSDS volunteering email address. If we use 2-Factor Authentication for the OSDS Gmail account, we need an app password specifically for the volunteering tool.
 
 Note that we’ll start running into trouble if we have more than 250 people getting volunteering emails because of Gmail’s sending limits (but I have ideas to prevent this if we get there).
 
