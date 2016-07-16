@@ -36,7 +36,7 @@ Restricting new users to shifts with execs (in progress, see issue [#33](https:/
 Still to-do
 ===========
 
-I need to finish the code for new users, and make it so that the layout of the shifts can be edited (e.g. how many volunteers per shift, how many of them execs, can new users sign up for the shift, etc).
+I need to finish the code for new users, and make it so that the layout of the shifts can be easily edited by Execs (e.g. how many volunteers per shift, how many of them execs, can new users sign up for the shift, etc).
 
 Configuration file
 ==================
