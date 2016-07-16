@@ -3,12 +3,15 @@ Implementation To-dos
 
 To-dos for implementation of the volunteering tool for the OSDS.
 
+Hosting
+-------
+For the database, I’d recommend [mLab’s MongoDB-as-a-service](https://mlab.com/plans/). Their free tier would be sufficient. For the app, we could host it on an [Amazon EC2 instance](https://aws.amazon.com/ec2/pricing/) for $5 – 10 dollars a month (I could also host the app for free).
+
+
 Domain name
 -----------
 
-[Create a CNAME DNS record](https://ca.godaddy.com/help/add-a-cname-record-19236) for the desired address of the volunteering tool, e.g. `volunteer.swingottawa.ca`, pointing to `schlachter.ca` (i.e. `volunteer.swingottawa.ca` will point to the same IP address as `schlachter.ca`).
-
-On my side, the web server will server the volunteering tool to clients asking for the corresponding domain. I’ll need to change the redirects for the various login services to point to the new address, and get a certificate for the new address for HTTPS.
+Create a subdomain for the volunteering site (e.g. `volunteer.swingottawa.ca`), and direct traffic to the server hosting the tool (e.g. [how to with Amazon EC2](http://docs.aws.amazon.com/gettingstarted/latest/swh/getting-started-configure-route53.html)). We’d point a [CNAME record](https://ca.godaddy.com/help/add-a-cname-record-19236) to the EC2 instance’s address.
 
 Email
 -----
