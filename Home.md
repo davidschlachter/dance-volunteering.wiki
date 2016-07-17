@@ -5,7 +5,7 @@ To-dos for implementation of the volunteering tool for the OSDS.
 
 Hosting
 -------
-For the database, I’d recommend [mLab’s MongoDB-as-a-service](https://mlab.com/plans/). Their free tier would be sufficient.
+For the database, I’d recommend [mLab’s MongoDB-as-a-service](https://mlab.com/plans/). Their free tier would be sufficient. (The database could also be hosted in an EC2 instance with the app.)
 
 For the app, we could host it on an [Amazon EC2 instance](https://aws.amazon.com/ec2/pricing/) for $5 – 10 dollars a month (I could also host it at no charge).
 
