@@ -1,4 +1,4 @@
-This page has todos for implementing the volunteering tool.
+This page has todos for implementing the volunteering tool. An [overview of security measures](https://github.com/davidschlachter/dance-volunteering/wiki/Security) is also available.
 
 
 Implementation To-dos
