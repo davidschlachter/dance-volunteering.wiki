@@ -17,7 +17,7 @@ The database is set to [require authentication](https://docs.mongodb.com/v3.0/tu
 ## Application security
 The application runs in nodejs v4 (LTS), which will receive security updates [until 2018](https://github.com/nodejs/LTS). [Dependencies loaded by the app](https://github.com/davidschlachter/dance-volunteering/blob/master/package.json) are [checked nightly](https://nodesecurity.io/orgs/david-schlachter/projects/d3350bab-db4e-4917-bd21-9363c5765fa3#nightly) against known vulnerabilities by the [Node Security Platform](https://nodesecurity.io), and updated if required.
 
-The app itself is designed to require minimal information from the user, and designed not to trust this information. For example, to volunteer for a shift, the user sends the ID of the desired shift as a POST request. The app then verifies:
+The app itself is designed to require minimal information from the user, and designed not to trust this information. For example, to volunteer for a shift, the user sends _only_ the ID of the desired shift as a POST request. The app then verifies:
 
 * (server-side) if the user is logged in
 * if the object ID is in a valid format
