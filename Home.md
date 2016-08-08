@@ -12,7 +12,7 @@ The whole app can be hosted in an [Amazon EC2 instance](https://aws.amazon.com/e
 Domain name
 -----------
 
-Create a subdomain for the volunteering site (e.g. `volunteer.swingottawa.ca`), and direct traffic to the server hosting the tool. Since the Amazon EC2 instance is configured to have a static IP address (52.2.107.49), the subdomain would be a DNS A record pointing to the server’s IP ([GoDaddy instructions](https://ca.godaddy.com/help/add-a-subdomain-that-points-to-an-ip-address-4080)).
+Create a [subdomain](https://www.youtube.com/watch?v=Ae00NNuB8CE) for the volunteering site (e.g. `volunteer.swingottawa.ca`), and direct traffic to the server hosting the tool. Since the Amazon EC2 instance is configured to have a static IP address (52.2.107.49), the subdomain would be a DNS A record pointing to the server’s IP ([GoDaddy instructions](https://ca.godaddy.com/help/add-a-subdomain-that-points-to-an-ip-address-4080)).
 
 Once a subdomain has been set up, the login services (Facebook, Google, and Microsoft) need to be reconfigured for the new address, and the app’s configuration needs to be updated for the new URL.
 
