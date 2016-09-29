@@ -17,9 +17,10 @@ The database is set to [require authentication](https://docs.mongodb.com/v3.0/tu
 ## Application security
 The application runs in nodejs v4 (LTS), which will receive security updates [until 2018](https://github.com/nodejs/LTS). [Dependencies loaded by the app](https://github.com/davidschlachter/dance-volunteering/blob/master/package.json) are [checked nightly](https://nodesecurity.io/orgs/david-schlachter/projects/d3350bab-db4e-4917-bd21-9363c5765fa3#nightly) against known vulnerabilities by the [Node Security Platform](https://nodesecurity.io), and updated if required.
 
-The app itself is designed to require minimal information from the user, and designed not to trust this information. For example, to volunteer for a shift, the user sends _only_ the ID of the desired shift as a POST request. The app then verifies:
+The app itself is designed to require minimal information from the user, and designed not to trust this information. For example, to volunteer for a shift, the user sends only the ID of the desired shift as a POST request. The app then verifies:
 
 * (server-side) if the user is logged in
+* if the CSRF token is valid
 * if the object ID is in a valid format
 * if shifts are open for this week
 * if the user already has a shift this week (if so, switch shifts rather than getting a second shift)
@@ -29,8 +30,8 @@ The app itself is designed to require minimal information from the user, and des
 
 if all these conditions are satisfied, the user is permitted to volunteer for the shift. If not, the user is redirected to the home page and the server logs the error. Likewise, all other functions attempt to check all possible conditions based on the information accepted from the user. Details are in the [`controllers`](https://github.com/davidschlachter/dance-volunteering/tree/master/controllers), and can be tested using software such as [Postman](https://www.getpostman.com) to manipulate the data sent to the server.
 
-All input that is displayed on the page (user names, email addresses, template fields) is validated to prevent code injection attacks, particularly using the [html-entities](https://www.npmjs.com/package/html-entities) library. An automatic vulnerability scanner ([wapiti](http://wapiti.sourceforge.net)) has been run against the tool for additional auditing.
+All input that is displayed on the page (user names, email addresses, template fields) is validated to prevent code injection attacks, particularly using the [html-entities](https://www.npmjs.com/package/html-entities) library. An automatic vulnerability scanner ([wapiti](http://wapiti.sourceforge.net)) has been run against the tool for additional auditing. A strict [Content Security Policy](https://www.html5rocks.com/en/tutorials/security/content-security-policy/) is an additional safeguard that only permits white-listed scripts to run.
 
-Information will be transmitted over HTTPS, using automatically renewed certificates from [Let’s Encrypt](https://letsencrypt.org). This protects against session hijacking and accidental disclosure of personal information. This is pending creation of a subdomain for the tool, since Let's Encrypt will not issue certificates for ec2 hostnames (see [issue #47](https://github.com/davidschlachter/dance-volunteering/issues/47)).
+Information is transmitted over HTTPS, using automatically renewed certificates from [Let’s Encrypt](https://letsencrypt.org). This protects against session hijacking and accidental disclosure of personal information. This is pending creation of a subdomain for the tool, since Let's Encrypt will not issue certificates for ec2 hostnames (see [issue #47](https://github.com/davidschlachter/dance-volunteering/issues/47)).
 
 On the instance, the app is run by a dedicated user with limited privileges. For protection against application crashes, [`pm2`](http://pm2.keymetrics.io) restarts the app should it crash, and logs the error for debugging purposes. `pm2` also restarts the app when the instance is restarted (e.g. for installing updates). `fail2ban` is also used to monitor the app's logs, to block automatic attacks (typically against web frameworks that are not installed, such as PHP).
