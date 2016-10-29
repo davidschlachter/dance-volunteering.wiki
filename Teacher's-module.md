@@ -9,6 +9,7 @@ Some opportunities that a new system could offer would be:
 
 - Integration with the volunteering tool (automatically list the teachers each week)
 - Email reminders for teachers
+- Less maintenance (no need to manually create schedules)
 
 ## Implementation ideas
 
