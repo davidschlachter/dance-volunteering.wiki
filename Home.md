@@ -6,7 +6,7 @@ Implementation To-dos
 
 Hosting
 -------
-The whole app can be hosted in an [Amazon EC2 instance](https://aws.amazon.com/ec2/pricing/) for $10 – 15 dollars a month (and is [presently](http://ec2-52-2-107-49.compute-1.amazonaws.com)).
+The whole app can be hosted in an [Amazon EC2 instance](https://aws.amazon.com/ec2/pricing/) for $5 – 10 dollars a month (and is [presently](http://ec2-52-2-107-49.compute-1.amazonaws.com)).
 
 
 Domain name
